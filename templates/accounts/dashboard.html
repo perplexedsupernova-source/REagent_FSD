@@ -1,1 +1,122 @@
-{% extends 'base.html' %}{% block content %}<div class="d-flex justify-content-between align-items-center mb-4"><div><span class="eyebrow">WORKSPACE</span><h1 class="h2">Hello, {{ user.first_name|default:user.username }}</h1><p class="text-muted">{{ user.get_role_display }} · {{ user.institution|default:'Platform' }}</p></div><a class="btn btn-primary" href="{% url 'inventory_list' %}">Open inventory</a></div><div class="row g-3 mb-4"><div class="col-md-4"><div class="stat"><span>Visible inventory records</span><strong>{{ record_count }}</strong></div></div>{% if pending_institutions %}<div class="col-md-4"><div class="stat"><span>Institutions awaiting approval</span><strong>{{ pending_institutions }}</strong></div></div>{% endif %}</div><h4>Recent inventory</h4><div class="table-responsive"><table class="table align-middle"><thead><tr><th>Chemical</th><th>Department</th><th>Quantity</th></tr></thead><tbody>{% for r in records %}<tr><td>{{ r.chemical.name }}<small class="d-block text-muted">{{ r.chemical.cas_number|default:'CAS not recorded' }}</small></td><td>{{ r.department.name }}</td><td>{{ r.quantity }} {{ r.unit }}</td></tr>{% empty %}<tr><td colspan="3" class="text-muted">No inventory records yet.</td></tr>{% endfor %}</tbody></table></div>{% if pending_institutions_list %}<h4 class="mt-4">Institution applications</h4>{% for i in pending_institutions_list %}<div class="border rounded p-3 mb-2 bg-white"><strong>{{ i.name }}</strong><span class="text-muted"> · {{ i.contact_email }}</span><form method="post" action="{% url 'approve_institution' i.pk %}" class="mt-2">{% csrf_token %}<button class="btn btn-sm btn-success">Approve institution</button></form></div>{% endfor %}{% endif %}{% if pending_users %}<h4 class="mt-4">Pending user registrations</h4>{% for p in pending_users %}<div class="border rounded p-3 mb-2 bg-white"><strong>{{ p.username }}</strong> · {{ p.get_role_display }} · {{ p.department }}<form method="post" action="{% url 'approve_user' p.pk %}" class="mt-2">{% csrf_token %}<button class="btn btn-sm btn-success">Approve user</button></form></div>{% endfor %}{% endif %}<div class="mt-4 d-flex gap-2"><a class="btn btn-outline-secondary" href="{% url 'manage_users' %}">Manage users</a>{% if user.role == 'admin' or user.role == 'website_admin' %}<a class="btn btn-outline-secondary" href="{% url 'add_department' %}">Add department</a>{% endif %}</div>{% endblock %}
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <span class="eyebrow">WORKSPACE</span>
+        <h1 class="h2">Hello, {{ user.first_name|default:user.username }}</h1>
+        <p class="text-muted">
+            {{ user.get_role_display }} · {{ user.institution|default:'Platform' }}
+        </p>
+    </div>
+
+    <a class="btn btn-primary" href="{% url 'inventory_list' %}">
+        Open inventory
+    </a>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="stat">
+            <span>Visible inventory records</span>
+            <strong>{{ record_count }}</strong>
+        </div>
+    </div>
+
+    {% if pending_institutions %}
+    <div class="col-md-4">
+        <div class="stat">
+            <span>Institutions awaiting approval</span>
+            <strong>{{ pending_institutions }}</strong>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<h4>Recent inventory</h4>
+
+<div class="table-responsive">
+    <table class="table align-middle">
+        <thead>
+            <tr>
+                <th>Chemical</th>
+                <th>Department</th>
+                <th>Quantity</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for r in records %}
+            <tr>
+                <td>
+                    {{ r.chemical.name }}
+                    <small class="d-block text-muted">
+                        {{ r.chemical.cas_number|default:'CAS not recorded' }}
+                    </small>
+                </td>
+                <td>{{ r.department.name }}</td>
+                <td>{{ r.quantity }} {{ r.unit }}</td>
+            </tr>
+
+            {% empty %}
+            <tr>
+                <td colspan="3" class="text-muted">
+                    No inventory records yet.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% if pending_institutions_list %}
+<h4 class="mt-4">Institution applications</h4>
+
+{% for i in pending_institutions_list %}
+<div class="border rounded p-3 mb-2 bg-white">
+    <strong>{{ i.name }}</strong>
+    <span class="text-muted"> · {{ i.contact_email }}</span>
+
+    <form method="post" action="{% url 'approve_institution' i.pk %}" class="mt-2">
+        {% csrf_token %}
+        <button class="btn btn-sm btn-success">Approve institution</button>
+    </form>
+</div>
+{% endfor %}
+{% endif %}
+
+{% if pending_users %}
+<h4 class="mt-4">Pending user registrations</h4>
+
+{% for p in pending_users %}
+<div class="border rounded p-3 mb-2 bg-white">
+    <strong>{{ p.username }}</strong>
+    · {{ p.get_role_display }} · {{ p.department }}
+
+    <form method="post" action="{% url 'approve_user' p.pk %}" class="mt-2">
+        {% csrf_token %}
+        <button class="btn btn-sm btn-success">Approve user</button>
+    </form>
+</div>
+{% endfor %}
+{% endif %}
+
+<div class="mt-4 d-flex gap-2">
+
+    {% if user.role == 'admin' or user.role == 'institution_head' or user.role == 'website_admin' %}
+    <a class="btn btn-outline-secondary" href="{% url 'manage_users' %}">
+        Manage users
+    </a>
+    {% endif %}
+
+    {% if user.role == 'admin' or user.role == 'website_admin' %}
+    <a class="btn btn-outline-secondary" href="{% url 'add_department' %}">
+        Add department
+    </a>
+    {% endif %}
+
+</div>
+
+{% endblock %}
