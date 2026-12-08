@@ -38,23 +38,78 @@ def add_chemical(request):
     form=ChemicalForm(request.POST or None)
     if request.method=="POST" and form.is_valid(): form.save(); messages.success(request,"Chemical saved to the central catalogue."); return redirect("inventory_list")
     return render(request,"inventory/form.html",{"form":form,"title":"Add chemical to catalogue"})
+
 @login_required
 def add_record(request):
-    user=request.user
-    if user.role not in (User.Role.WEBSITE_ADMIN,User.Role.ADMIN,User.Role.STAFF): return HttpResponseForbidden()
-    dept_id=request.GET.get("department") or request.POST.get("department")
-    if user.role==User.Role.STAFF: dept=user.department
-    elif user.role==User.Role.ADMIN: dept=user.institution.departments.filter(pk=dept_id).first() if dept_id else user.institution.departments.first()
+    user = request.user
+
+    if user.role not in (
+        User.Role.WEBSITE_ADMIN,
+        User.Role.ADMIN,
+        User.Role.STAFF
+    ):
+        return HttpResponseForbidden()
+
+    dept_id = request.GET.get("department") or request.POST.get("department")
+
+    if user.role == User.Role.STAFF:
+        dept = user.department
+
+    elif user.role == User.Role.ADMIN:
+        dept = (
+            user.institution.departments.filter(pk=dept_id).first()
+            if dept_id else None
+        )
+
     else:
         from accounts.models import Department
-        dept=Department.objects.filter(pk=dept_id).first() if dept_id else None
-    if not dept: return render(request,"inventory/select_department.html",{"departments": user.institution.departments.all() if user.institution_id else __import__('accounts.models',fromlist=['Department']).Department.objects.all()})
-    form=InventoryForm(request.POST or None,department=dept)
-    if request.method=="POST" and form.is_valid():
-        rec=form.save(commit=False); rec.department=dept; rec.save()
-        StockTransaction.objects.create(record=rec,transaction_type="add",quantity=rec.quantity,previous_quantity=0,new_quantity=rec.quantity,performed_by=user,note="Opening stock")
-        messages.success(request,"Inventory record created."); return redirect("inventory_list")
-    return render(request,"inventory/form.html",{"form":form,"title":f"Add inventory — {dept.name}","department":dept})
+        dept = Department.objects.filter(pk=dept_id).first() if dept_id else None
+
+    if not dept:
+        from accounts.models import Department
+
+        departments = (
+            user.institution.departments.all()
+            if user.institution_id
+            else Department.objects.all()
+        )
+
+        return render(
+            request,
+            "inventory/select_department.html",
+            {"departments": departments}
+        )
+
+    form = InventoryForm(request.POST or None, department=dept)
+
+    if request.method == "POST" and form.is_valid():
+        rec = form.save(commit=False)
+        rec.department = dept
+        rec.save()
+
+        StockTransaction.objects.create(
+            record=rec,
+            transaction_type="add",
+            quantity=rec.quantity,
+            previous_quantity=0,
+            new_quantity=rec.quantity,
+            performed_by=user,
+            note="Opening stock"
+        )
+
+        messages.success(request, "Inventory record created.")
+        return redirect("inventory_list")
+
+    return render(
+        request,
+        "inventory/form.html",
+        {
+            "form": form,
+            "title": f"Add inventory — {dept.name}",
+            "department": dept
+        }
+    )
+
 @login_required
 def transact(request,pk):
     record=get_object_or_404(scoped_records(request.user),pk=pk)
