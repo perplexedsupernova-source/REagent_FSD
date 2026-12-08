@@ -1,1 +1,53 @@
-{% extends 'base.html' %}{% block content %}<div class="auth-card"><h2>Join an institution</h2><p class="text-muted">Your institution administrator must approve your account.</p><form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn btn-primary">Submit registration</button></form></div>{% endblock %}
+
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="auth-card">
+    <h2>Join an institution</h2>
+    <p class="text-muted">
+        Your institution administrator must approve your account.
+    </p>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn btn-primary">Submit registration</button>
+    </form>
+</div>
+
+{{ departments|json_script:"department-data" }}
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const institutionSelect = document.getElementById("id_institution");
+    const departmentSelect = document.getElementById("id_department");
+
+    const departments = JSON.parse(
+        document.getElementById("department-data").textContent
+    );
+
+    function updateDepartments() {
+        const selectedInstitution = institutionSelect.value;
+        const previousDepartment = departmentSelect.value;
+
+        departmentSelect.innerHTML = '<option value="">---------</option>';
+
+        departments
+            .filter(dept => String(dept.institution_id) === selectedInstitution)
+            .forEach(dept => {
+                const option = new Option(dept.name, dept.id);
+                departmentSelect.add(option);
+            });
+
+        if ([...departmentSelect.options].some(
+            option => option.value === previousDepartment
+        )) {
+            departmentSelect.value = previousDepartment;
+        }
+    }
+
+    institutionSelect.addEventListener("change", updateDepartments);
+    updateDepartments();
+});
+</script>
+{% endblock %}

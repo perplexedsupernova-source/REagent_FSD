@@ -10,13 +10,34 @@ from .forms import IndividualSignupForm, InstitutionSignupForm
 from django import forms
 User=get_user_model()
 def home(request): return render(request,"home.html")
+
 def signup(request):
-    form=IndividualSignupForm(request.POST or None)
-    if request.method=="POST" and form.is_valid():
-        user=form.save(commit=False); user.approval_status=User.Approval.PENDING; user.is_active=False; user.save()
-        messages.success(request,"Registration submitted. Your institution administrator must approve your account.")
+    form = IndividualSignupForm(request.POST or None)
+
+    if request.method == "POST" and form.is_valid():
+        user = form.save(commit=False)
+        user.approval_status = User.Approval.PENDING
+        user.is_active = False
+        user.save()
+
+        messages.success(
+            request,
+            "Registration submitted. Your institution administrator must approve your account."
+        )
         return redirect("login")
-    return render(request,"accounts/signup.html",{"form":form})
+
+    departments = list(
+        Department.objects.filter(
+            institution__status=Institution.Status.APPROVED
+        ).values("id", "name", "institution_id")
+    )
+
+    return render(
+        request,
+        "accounts/signup.html",
+        {"form": form, "departments": departments}
+    )
+
 def institution_signup(request):
     form=InstitutionSignupForm(request.POST or None)
     if request.method=="POST" and form.is_valid():
