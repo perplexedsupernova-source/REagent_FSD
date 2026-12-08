@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block content %}<div class="auth-card"><h2>Update stock</h2><p>{{ record.chemical.name }} · Current: {{ record.quantity }} {{ record.unit }}</p><form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn btn-primary">Record transaction</button></form></div>{% endblock %}

@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "buildCommand": "python manage.py migrate --run-syncdb --noinput && python manage.py collectstatic --noinput",
+  "builds": [
+    { "src": "api/index.py", "use": "@vercel/python" }
+  ],
+  "routes": [
+    { "src": "/(.*)", "dest": "api/index.py" }
+  ]
+}

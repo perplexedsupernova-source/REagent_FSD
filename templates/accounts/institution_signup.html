@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block content %}<div class="auth-card wide"><h2>Register an institution</h2><p class="text-muted">A Website Admin must approve the institution before its initial Admin can sign in.</p><form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn btn-primary">Submit institution application</button></form></div>{% endblock %}
