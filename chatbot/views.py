@@ -1,11 +1,12 @@
 
+
 import json
 from django.conf import settings
 from django.contrib.auth.decorators import login_required
 from django.http import JsonResponse
 from django.views.decorators.http import require_POST
 from openai import OpenAI
-from inventory.models import Chemical, InventoryRecord
+from inventory.models import InventoryRecord
 from accounts.models import User
 
 
@@ -52,18 +53,19 @@ def chat(request):
         for r in matches
     )
 
-    if not settings.OPENAI_API_KEY:
+    if not settings.GEMINI_API_KEY:
         return JsonResponse({
-            "reply": "The AI assistant is not configured yet. "
-                     "You can still search the inventory directly. "
-                     "Add an OPENAI_API_KEY environment variable to enable AI responses."
+            "reply": "The AI assistant is not configured. Please contact the administrator."
         })
 
     try:
-        client = OpenAI(api_key=settings.OPENAI_API_KEY)
+        client = OpenAI(
+            api_key=settings.GEMINI_API_KEY,
+            base_url="https://generativelanguage.googleapis.com/v1beta/openai/"
+        )
 
         response = client.chat.completions.create(
-            model=settings.OPENAI_MODEL,
+            model=settings.GEMINI_MODEL,
             messages=[
                 {
                     "role": "system",
@@ -91,7 +93,7 @@ def chat(request):
         })
 
     except Exception as e:
-        print("OPENAI CHATBOT ERROR:", repr(e))
+        print("GEMINI CHATBOT ERROR:", repr(e))
 
         return JsonResponse(
             {"reply": "The AI service is temporarily unavailable. Please try again later."},
