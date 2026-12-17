@@ -369,7 +369,10 @@ def change_user_role(request, pk):
     if u.role == User.Role.HEAD:
         allowed = [User.Role.STUDENT, User.Role.STAFF]
     elif u.role == User.Role.ADMIN:
-        allowed = [User.Role.STUDENT, User.Role.STAFF, User.Role.HEAD]
+        allowed = [
+            User.Role.STUDENT, User.Role.STAFF,
+            User.Role.HEAD, User.Role.ADMIN
+        ]
     else:
         allowed = [
             User.Role.STUDENT, User.Role.STAFF,
