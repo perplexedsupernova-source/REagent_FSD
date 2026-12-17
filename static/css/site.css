@@ -708,3 +708,55 @@ body {
         font-size: 2.2rem;
     }
 }
+
+
+/* ReAgent application shell */
+.reagent-navbar {
+    background: linear-gradient(105deg, #102b4e, #174b78) !important;
+    box-shadow: 0 5px 22px rgba(10, 35, 66, .15);
+}
+.brand-mark {
+    display: inline-grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    color: #12365d;
+    background: #bfe5ff;
+    font-weight: 900;
+}
+.reagent-navbar .nav-link {
+    color: rgba(255,255,255,.82);
+    font-weight: 600;
+}
+.reagent-navbar .nav-link:hover { color: #fff; }
+.nav-user-label {
+    color: #b8d9f5;
+    font-size: .8rem;
+    padding: .35rem .65rem;
+}
+.btn-nav-logout, .btn-nav-primary {
+    border-radius: 9px;
+    padding: .5rem .9rem;
+    font-weight: 700;
+}
+.btn-nav-logout {
+    border: 1px solid rgba(255,255,255,.45);
+    color: #fff;
+}
+.btn-nav-logout:hover { background: rgba(255,255,255,.12); color: #fff; }
+.btn-nav-primary { background: #d9efff; color: #123d68; border: 0; }
+.btn-nav-primary:hover { background: #fff; color: #123d68; }
+.reagent-footer {
+    color: #8292a6;
+    border-top: 1px solid #e2eaf3;
+    font-size: .82rem;
+}
+.reagent-footer span { color: #315b86; font-weight: 800; }
+.message-stack .alert { border-radius: 12px; }
+body { min-height: 100vh; }
+@media (max-width: 991px) {
+    .reagent-navbar .navbar-nav { align-items: stretch !important; padding: .8rem 0; }
+    .nav-user-label { padding-left: 0; }
+    .reagent-navbar .btn-nav-primary { display: inline-block; width: fit-content; }
+}
