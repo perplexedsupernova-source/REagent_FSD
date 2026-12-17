@@ -172,7 +172,7 @@ def transact(request, pk):
         data = form.cleaned_data
         with transaction.atomic():
             locked = get_object_or_404(
-                scoped_records(request.user).select_for_update(), pk=pk
+                scoped_records(request.user).select_for_update(of=("self",)), pk=pk
             )
             old = locked.quantity
             amount = data["quantity"]
