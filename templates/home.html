@@ -1,1 +1,55 @@
-{% extends 'base.html' %}{% block title %}ReAgent | Chemical inventory{% endblock %}{% block content %}<section class="hero p-5 rounded-4"><span class="eyebrow">INSTITUTIONAL CHEMICAL MANAGEMENT</span><h1 class="display-5 fw-bold mt-3">A clearer view of every chemical.</h1><p class="lead col-lg-8">ReAgent helps educational institutions and research organizations manage chemical inventories, stock movements, storage locations and access securely.</p><div class="d-flex gap-2 flex-wrap mt-4"><a class="btn btn-primary btn-lg" href="{% url 'institution_signup' %}">Register an institution</a><a class="btn btn-outline-dark btn-lg" href="{% url 'signup' %}">Join an institution</a></div></section><div class="row g-3 mt-3"><div class="col-md-4"><div class="feature"><h5>Inventory visibility</h5><p>Search chemicals and view stock based on your department permissions.</p></div></div><div class="col-md-4"><div class="feature"><h5>Accountability</h5><p>Track additions, removals and adjustments with transaction history.</p></div></div><div class="col-md-4"><div class="feature"><h5>Role-based access</h5><p>Keep institution and department data separated.</p></div></div></div>{% endblock %}
+{% extends 'base.html' %}
+{% block title %}ReAgent | Chemical Inventory Management{% endblock %}
+{% block content %}
+<section class="home-hero">
+    <div class="home-hero-content">
+        <span class="home-kicker">CHEMICAL INVENTORY · BUILT FOR RESEARCH</span>
+        <h1>Know what’s in your lab.<br><em>Stay in control.</em></h1>
+        <p>One organized workspace for chemical stock, storage locations and accountable inventory activity across your institution.</p>
+        <div class="d-flex flex-wrap gap-3 mt-4">
+            <a class="btn home-primary" href="{% url 'institution_signup' %}">Register your institution <span aria-hidden="true">→</span></a>
+            <a class="btn home-secondary" href="{% url 'signup' %}">Join an institution</a>
+        </div>
+        <div class="home-proof-row">
+            <span>⌁ Department-level visibility</span>
+            <span>◷ Stock movement history</span>
+            <span>⌘ Role-based access</span>
+        </div>
+    </div>
+    <div class="home-science-art" aria-hidden="true">
+        <div class="molecule-orbit orbit-one"></div>
+        <div class="molecule-orbit orbit-two"></div>
+        <div class="molecule-core">Re</div>
+        <span class="molecule-node node-one">Na</span>
+        <span class="molecule-node node-two">Cl</span>
+        <span class="molecule-node node-three">Mg</span>
+        <span class="molecule-node node-four">O₂</span>
+    </div>
+</section>
+
+<section class="home-feature-grid">
+    <article class="home-feature">
+        <span class="feature-symbol">⚗</span>
+        <h2>Inventory you can trust</h2>
+        <p>Keep chemical details, CAS numbers, quantities and storage locations organized in one searchable catalogue.</p>
+    </article>
+    <article class="home-feature">
+        <span class="feature-symbol">↗</span>
+        <h2>Every movement accounted for</h2>
+        <p>Record stock additions, removals and adjustments with a clear history of who changed what.</p>
+    </article>
+    <article class="home-feature">
+        <span class="feature-symbol">⌑</span>
+        <h2>The right access for each role</h2>
+        <p>Separate institution and department visibility with approval-based account access.</p>
+    </article>
+</section>
+<section class="home-bottom">
+    <div>
+        <span class="home-kicker">A MORE ORGANIZED LAB</span>
+        <h2>From catalogue to department shelf.</h2>
+        <p>ReAgent brings inventory records and stock accountability into a single workflow.</p>
+    </div>
+    <a href="{% url 'institution_signup' %}" class="btn home-primary">Get started <span aria-hidden="true">→</span></a>
+</section>
+{% endblock %}

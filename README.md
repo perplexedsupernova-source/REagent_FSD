@@ -21,8 +21,8 @@ ReAgent is a multi-institution chemical inventory management application built w
    - `DJANGO_ALLOWED_HOSTS`: `.vercel.app,your-custom-domain.example`
    - `DATABASE_URL`: PostgreSQL connection URL
    - `CSRF_TRUSTED_ORIGINS`: `https://your-project.vercel.app`
-   - `OPENAI_API_KEY`: optional; required for live AI answers
-   - `OPENAI_MODEL`: optional; defaults to `gpt-4o-mini`
+   - `GEMINI_API_KEY`: optional; required for live AI answers
+   - `GEMINI_MODEL`: optional; defaults to `gemini-3.5-flash-lite`
 7. Deploy. If the Vercel build does not run migrations automatically, use the provider's supported one-off command environment or a secure CI workflow to run `python manage.py migrate --run-syncdb --noinput` against the production database. Do not expose a public migration endpoint.
 8. Create the initial Website Admin securely. Recommended: run `python manage.py createsuperuser` from a trusted one-off environment with the same production environment variables. The account is assigned the Website Admin role automatically when it is a Django superuser.
 
@@ -41,7 +41,7 @@ Without `DATABASE_URL`, Django uses `db.sqlite3` locally. With `DATABASE_URL`, i
 
 ## Validation status
 
-This archive has passed Python syntax compilation and ZIP integrity checks in the generation environment. Django itself was not installed in that environment, and outbound package installation was unavailable, so Django system checks, migrations, browser tests, and a real Vercel deployment have **not** been executed. Do not treat this archive as production-verified until those checks are completed after deployment.
+Run `python manage.py check`, `python manage.py makemigrations --check --dry-run`, and the project's tests in the same environment and dependency versions used for deployment. Verify the Vercel deployment and a database backup before applying schema migrations. A successful source update alone does not prove that the production deployment or database has been validated.
 
 ## Current functional scope
 
@@ -59,6 +59,6 @@ This archive has passed Python syntax compilation and ZIP integrity checks in th
 
 - Department creation and full user/role administration screens are not yet exposed as dedicated user-facing workflows; use Django admin or extend the institution admin dashboard.
 - The initial Website Admin must be provisioned securely as described above.
-- The AI assistant is optional and requires a valid API key. It is not a substitute for official SDS documents or institutional chemical safety procedures.
+- The AI assistant is optional and requires a valid Gemini API key (`GEMINI_API_KEY`); its model can be selected with `GEMINI_MODEL`. It is not a substitute for official SDS documents or institutional chemical safety procedures.
 - Validate the Vercel Python runtime and migration workflow with the selected Vercel project settings before inviting users. This archive is a project source package, not proof of a successful live deployment.
 - Add institution-specific backups, monitoring, rate limits, and security review before production use.

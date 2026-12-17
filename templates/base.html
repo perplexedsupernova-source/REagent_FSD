@@ -1,2 +1,78 @@
-{% load static %}<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{% block title %}ReAgent{% endblock %}</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><link href="{% static 'css/site.css' %}" rel="stylesheet"></head><body><nav class="navbar navbar-expand-lg navbar-dark bg-dark"><div class="container"><a class="navbar-brand fw-bold" href="{% url 'home' %}">ReAgent</a><button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="nav"><div class="navbar-nav ms-auto">{% if user.is_authenticated %}<a class="nav-link" href="{% url 'dashboard' %}">Dashboard</a><a class="nav-link" href="{% url 'inventory_list' %}">Inventory</a><form method="post" action="{% url 'logout' %}" class="d-flex">{% csrf_token %}<button class="btn btn-outline-light btn-sm ms-lg-2">Log out</button></form>{% else %}<a class="nav-link" href="{% url 'login' %}">Login</a><a class="nav-link" href="{% url 'signup' %}">Register</a>{% endif %}</div></div></div></nav><main class="container py-4">{% for message in messages %}<div class="alert alert-info">{{ message }}</div>{% endfor %}{% block content %}{% endblock %}</main><footer class="container py-4 text-muted small">ReAgent · Chemical inventory management</footer><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>{% if user.is_authenticated %}<script src="{% static 'js/chat.js' %}"></script><button class="chat-toggle" onclick="toggleChat()">Ask ReAgent</button><section id="chat-panel" class="chat-panel d-none"><div class="chat-head">ReAgent assistant <button onclick="toggleChat()" class="btn-close btn-close-white"></button></div><div id="chat-messages" class="chat-messages"><p class="text-muted">Ask about your authorized inventory or how to use ReAgent.</p></div><form id="chat-form" class="d-flex gap-2 p-2"><input id="chat-input" class="form-control" placeholder="Type a question…" maxlength="2000"><button class="btn btn-primary">Send</button></form></section>{% endif %}</body></html>
-}
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#102b4e">
+    <title>{% block title %}ReAgent | Chemical Inventory{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="{% static 'css/site.css' %}" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark reagent-navbar">
+    <div class="container">
+        <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="{% url 'home' %}">
+            <span class="brand-mark">R</span> ReAgent
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavigation" aria-controls="mainNavigation" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNavigation">
+            <div class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+                {% if user.is_authenticated %}
+                    <a class="nav-link" href="{% url 'dashboard' %}">Dashboard</a>
+                    <a class="nav-link" href="{% url 'inventory_list' %}">Inventory</a>
+                    <span class="nav-user-label">{{ user.get_role_display }}</span>
+                    <form method="post" action="{% url 'logout' %}" class="d-flex">
+                        {% csrf_token %}
+                        <button class="btn btn-nav-logout" type="submit">Log out</button>
+                    </form>
+                {% else %}
+                    <a class="nav-link" href="{% url 'login' %}">Log in</a>
+                    <a class="btn btn-nav-primary" href="{% url 'institution_signup' %}">Register institution</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</nav>
+
+<main class="container py-4">
+    {% if messages %}
+        <div class="message-stack mb-3" aria-live="polite">
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="container py-4 mt-4 reagent-footer">
+    <span>ReAgent</span> · Chemical inventory management for education and research
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+{% if user.is_authenticated and user.is_active and user.approval_status == 'approved' %}
+    <script src="{% static 'js/chat.js' %}"></script>
+    <button class="chat-toggle" type="button" onclick="toggleChat()" aria-controls="chat-panel" aria-expanded="false">Ask ReAgent</button>
+    <section id="chat-panel" class="chat-panel d-none" aria-label="ReAgent assistant">
+        <div class="chat-head">
+            <span>ReAgent assistant</span>
+            <button type="button" onclick="toggleChat()" class="btn-close btn-close-white" aria-label="Close assistant"></button>
+        </div>
+        <div id="chat-messages" class="chat-messages" aria-live="polite">
+            <p class="text-muted">Ask about your authorized inventory, chemistry, or how to use ReAgent.</p>
+        </div>
+        <form id="chat-form" class="d-flex gap-2 p-2">
+            {% csrf_token %}
+            <input id="chat-input" class="form-control" placeholder="Type a question…" maxlength="2000" autocomplete="off" aria-label="Your question">
+            <button class="btn btn-primary" type="submit">Send</button>
+        </form>
+    </section>
+{% endif %}
+</body>
+</html>
