@@ -1,262 +1,149 @@
-
 {% extends 'base.html' %}
-
 {% block title %}Dashboard | ReAgent{% endblock %}
-
 {% block content %}
-
 <div class="dashboard-page">
-
-    <!-- Scientific welcome banner -->
     <section class="dashboard-hero mb-4">
         <div class="hero-content">
-            <span class="hero-eyebrow">REAGENT WORKSPACE</span>
-
-            <h1>
-                Hello, {{ user.first_name|default:user.username }}
-            </h1>
-
-            <p class="hero-subtitle">
-                {{ user.get_role_display }} ·
-                {{ user.institution|default:'Platform' }}
-            </p>
-
-            <p class="hero-description">
-                Manage. Track. Collaborate. — with ReAgent.
-            </p>
-
-            <a class="btn hero-button" href="{% url 'inventory_list' %}">
-                🧪 &nbsp; Open inventory &nbsp; →
-            </a>
+            <span class="hero-eyebrow">REAGENT WORKSPACE · {{ user.get_role_display|upper }}</span>
+            <h1>Welcome, {{ user.first_name|default:user.username }}</h1>
+            <p class="hero-subtitle">{{ user.get_role_display }} · {{ user.institution|default:'Platform administration' }}</p>
+            {% if user.role == 'website_admin' %}
+                <p class="hero-description">Oversee institutions, support the platform and keep the wider ReAgent network running smoothly.</p>
+            {% elif user.role == 'admin' %}
+                <p class="hero-description">Manage your institution’s people, departments and chemical inventory from one workspace.</p>
+            {% elif user.role == 'institution_head' %}
+                <p class="hero-description">Review registrations and keep an eye on chemical resources across your institution.</p>
+            {% elif user.role == 'inventory_staff' %}
+                <p class="hero-description">Keep your department’s chemical stock accurate, traceable and up to date.</p>
+            {% else %}
+                <p class="hero-description">Explore the chemical resources available to your department and learn safely.</p>
+            {% endif %}
+            <a class="btn hero-button" href="{% url 'inventory_list' %}">🧪 &nbsp; Open inventory &nbsp; →</a>
         </div>
     </section>
 
+    <div class="dashboard-role-note mb-4">
+        <span class="role-note-icon">✦</span>
+        <div>
+            <strong>
+                {% if user.role == 'website_admin' %}Platform overview
+                {% elif user.role == 'admin' %}Institution overview
+                {% elif user.role == 'institution_head' %}Institution oversight
+                {% elif user.role == 'inventory_staff' %}Department workspace
+                {% else %}Your learning workspace{% endif %}
+            </strong>
+            <p class="mb-0">
+                {% if user.role == 'website_admin' %}You are viewing platform-wide information and institution applications.
+                {% elif user.role == 'admin' %}Your dashboard is limited to {{ user.institution|default:'your institution' }}.
+                {% elif user.role == 'institution_head' %}You can review eligible student and staff registrations for your institution.
+                {% elif user.role == 'inventory_staff' %}Inventory information shown here is limited to your assigned department.
+                {% else %}Inventory information shown here is limited to your assigned department.{% endif %}
+            </p>
+        </div>
+    </div>
 
-    <!-- Statistics -->
     <div class="row g-3 mb-4">
-
-        <div class="col-md-6 {% if not pending_institutions %}col-lg-12{% else %}col-lg-6{% endif %}">
+        <div class="col-sm-6 col-xl-4">
             <div class="dashboard-stat stat-blue">
                 <div class="stat-icon">🧪</div>
-                <div>
-                    <span>Visible inventory records</span>
-                    <strong>{{ record_count }}</strong>
-                    <small>Records available to you</small>
-                </div>
+                <div><span>Accessible inventory</span><strong>{{ record_count }}</strong><small>Chemical stock records</small></div>
             </div>
         </div>
-
-        {% if pending_institutions %}
-        <div class="col-md-6 col-lg-6">
+        {% if user.role == 'website_admin' %}
+        <div class="col-sm-6 col-xl-4">
             <div class="dashboard-stat stat-purple">
                 <div class="stat-icon">🏛️</div>
-                <div>
-                    <span>Institutions awaiting approval</span>
-                    <strong>{{ pending_institutions }}</strong>
-                    <small>Applications requiring attention</small>
-                </div>
+                <div><span>Institutions awaiting approval</span><strong>{{ pending_institutions }}</strong><small>Applications to review</small></div>
             </div>
         </div>
         {% endif %}
-
+        {% if user.role == 'admin' or user.role == 'institution_head' %}
+        <div class="col-sm-6 col-xl-4">
+            <div class="dashboard-stat stat-amber">
+                <div class="stat-icon">👥</div>
+                <div><span>Pending registrations</span><strong>{{ pending_users.count }}</strong><small>Accounts awaiting review</small></div>
+            </div>
+        </div>
+        {% endif %}
     </div>
 
-
-    <!-- Main dashboard content -->
     <div class="row g-4">
-
-        <!-- Recent inventory -->
         <div class="col-lg-7">
             <section class="dashboard-panel h-100">
-
                 <div class="panel-heading">
-                    <div>
-                        <span class="panel-icon">⚗️</span>
-                        <h4>Recent inventory</h4>
-                    </div>
-
-                    <a href="{% url 'inventory_list' %}" class="panel-link">
-                        View all →
-                    </a>
+                    <div><span class="panel-icon">⚗️</span><h4>Recent inventory</h4></div>
+                    <a href="{% url 'inventory_list' %}" class="panel-link">View inventory →</a>
                 </div>
-
                 <div class="table-responsive">
                     <table class="table dashboard-table align-middle mb-0">
-                        <thead>
-                            <tr>
-                                <th>Chemical</th>
-                                <th>Department</th>
-                                <th>Quantity</th>
-                            </tr>
-                        </thead>
-
+                        <thead><tr><th>Chemical</th><th>Department</th><th>Quantity</th></tr></thead>
                         <tbody>
-                            {% for r in records %}
+                        {% for r in records %}
                             <tr>
-                                <td>
-                                    <div class="chemical-cell">
-                                        <span class="chemical-icon">⚛️</span>
-                                        <div>
-                                            <strong>{{ r.chemical.name }}</strong>
-                                            <small>
-                                                {{ r.chemical.cas_number|default:'CAS not recorded' }}
-                                            </small>
-                                        </div>
-                                    </div>
-                                </td>
-
+                                <td><div class="chemical-cell"><span class="chemical-icon">⚛️</span><div><strong>{{ r.chemical.name }}</strong><small>{{ r.chemical.cas_number|default:'CAS not recorded' }}</small></div></div></td>
                                 <td>{{ r.department.name }}</td>
-
-                                <td>
-                                    <span class="quantity-pill">
-                                        {{ r.quantity }} {{ r.unit }}
-                                    </span>
-                                </td>
+                                <td><span class="quantity-pill">{{ r.quantity }} {{ r.unit }}</span></td>
                             </tr>
-
-                            {% empty %}
-                            <tr>
-                                <td colspan="3">
-                                    <div class="empty-state">
-                                        <span>🧪</span>
-                                        <strong>No inventory records yet</strong>
-                                        <small>Your accessible chemical records will appear here.</small>
-                                    </div>
-                                </td>
-                            </tr>
-                            {% endfor %}
+                        {% empty %}
+                            <tr><td colspan="3"><div class="empty-state"><span>🧪</span><strong>No inventory records yet</strong><small>Accessible chemical stock will appear here when records are added.</small></div></td></tr>
+                        {% endfor %}
                         </tbody>
                     </table>
                 </div>
-
             </section>
         </div>
 
-
-        <!-- Approval panels -->
         <div class="col-lg-5">
-
             {% if pending_institutions_list %}
             <section class="approval-panel institution-panel mb-4">
-
-                <div class="approval-heading">
-                    <span>🏛️</span>
-                    <h4>Institution applications</h4>
-                </div>
-
+                <div class="approval-heading"><span>🏛️</span><h4>Institution applications</h4></div>
                 {% for i in pending_institutions_list %}
                 <div class="approval-item">
-                    <div class="approval-info">
-                        <strong>{{ i.name }}</strong>
-                        <small>{{ i.contact_email }}</small>
-                    </div>
-
-                    <form method="post" action="{% url 'approve_institution' i.pk %}">
-                        {% csrf_token %}
-                        <button class="btn btn-approve" type="submit">
-                            Approve
-                        </button>
-                    </form>
+                    <div class="approval-info"><strong>{{ i.name }}</strong><small>{{ i.contact_email }}</small></div>
+                    <form method="post" action="{% url 'approve_institution' i.pk %}">{% csrf_token %}<button class="btn btn-approve" type="submit">Approve</button></form>
                 </div>
                 {% endfor %}
-
             </section>
             {% endif %}
 
-
             {% if pending_users %}
-            <section class="approval-panel users-panel">
-
-                <div class="approval-heading">
-                    <span>👥</span>
-                    <h4>Pending user registrations</h4>
-                </div>
-
+            <section class="approval-panel users-panel mb-4">
+                <div class="approval-heading"><span>👥</span><h4>Pending user registrations</h4></div>
                 {% for p in pending_users %}
                 <div class="approval-item">
-                    <div class="approval-info">
-                        <strong>{{ p.username }}</strong>
-                        <small>
-                            {{ p.get_role_display }} · {{ p.department }}
-                        </small>
-                    </div>
-
-                    <form method="post" action="{% url 'approve_user' p.pk %}">
-                        {% csrf_token %}
-                        <button class="btn btn-approve" type="submit">
-                            Approve
-                        </button>
-                    </form>
+                    <div class="approval-info"><strong>{{ p.username }}</strong><small>{{ p.get_role_display }} · {{ p.department|default:'No department' }}</small></div>
+                    <form method="post" action="{% url 'approve_user' p.pk %}">{% csrf_token %}<button class="btn btn-approve" type="submit">Approve</button></form>
                 </div>
                 {% endfor %}
-
+                <a class="panel-link d-inline-block mt-3" href="{% url 'manage_users' %}">Review all users →</a>
             </section>
             {% endif %}
 
             {% if not pending_institutions_list and not pending_users %}
             <section class="welcome-side-panel">
-                <span>🔬</span>
-                <h4>Your scientific workspace</h4>
+                <span>🔬</span><h4>Workspace ready</h4>
                 <p>
-                    Your ReAgent dashboard brings your chemical inventory
-                    and laboratory management tools together.
+                    {% if user.role == 'website_admin' %}There are no institution applications waiting for review.
+                    {% elif user.role == 'admin' or user.role == 'institution_head' %}There are no pending registrations to review right now.
+                    {% else %}Your department’s chemical resources and inventory tools are ready to explore.{% endif %}
                 </p>
-                <a href="{% url 'inventory_list' %}">
-                    Explore inventory →
-                </a>
+                <a href="{% url 'inventory_list' %}">Explore inventory →</a>
             </section>
             {% endif %}
-
         </div>
-
     </div>
 
-
-    <!-- Quick actions -->
     <section class="quick-actions mt-4">
-
-        <div class="quick-actions-heading">
-            <span>✦</span>
-            <h4>Quick actions</h4>
-        </div>
-
+        <div class="quick-actions-heading"><span>✦</span><h4>Quick actions</h4></div>
         <div class="d-flex flex-wrap gap-3">
-
+            <a class="quick-action-link" href="{% url 'inventory_list' %}"><span>🧪</span><div><strong>Explore inventory</strong><small>Search accessible chemical stock</small></div><span class="action-arrow">→</span></a>
             {% if user.role == 'admin' or user.role == 'institution_head' or user.role == 'website_admin' %}
-            <a class="quick-action-link" href="{% url 'manage_users' %}">
-                <span>👥</span>
-                <div>
-                    <strong>Manage users</strong>
-                    <small>View and manage accounts</small>
-                </div>
-                <span class="action-arrow">→</span>
-            </a>
+            <a class="quick-action-link" href="{% url 'manage_users' %}"><span>👥</span><div><strong>Manage users</strong><small>Review accounts and roles</small></div><span class="action-arrow">→</span></a>
             {% endif %}
-
             {% if user.role == 'admin' or user.role == 'website_admin' %}
-            <a class="quick-action-link" href="{% url 'add_department' %}">
-                <span>🏛️</span>
-                <div>
-                    <strong>Add department</strong>
-                    <small>Expand your institution</small>
-                </div>
-                <span class="action-arrow">→</span>
-            </a>
+            <a class="quick-action-link" href="{% url 'add_department' %}"><span>🏛️</span><div><strong>Add department</strong><small>Organise institutional teams</small></div><span class="action-arrow">→</span></a>
             {% endif %}
-
-            <a class="quick-action-link" href="{% url 'inventory_list' %}">
-                <span>🧪</span>
-                <div>
-                    <strong>Explore inventory</strong>
-                    <small>View chemical records</small>
-                </div>
-                <span class="action-arrow">→</span>
-            </a>
-
         </div>
-
     </section>
-
 </div>
-
 {% endblock %}
