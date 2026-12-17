@@ -25,7 +25,7 @@
                             <select name="role" class="form-select form-select-sm" aria-label="New role for {{ u.username }}">
                                 <option value="student" {% if u.role == 'student' %}selected{% endif %}>Student</option>
                                 <option value="inventory_staff" {% if u.role == 'inventory_staff' %}selected{% endif %}>Inventory Staff</option>
-                                <option value="institution_head" {% if u.role == 'institution_head' %}selected{% endif %}>Institution Head</option>
+                                {% if user.role != 'institution_head' %}<option value="institution_head" {% if u.role == 'institution_head' %}selected{% endif %}>Institution Head</option>{% endif %}
                                 {% if user.role == 'admin' or user.role == 'website_admin' %}<option value="admin" {% if u.role == 'admin' %}selected{% endif %}>Admin</option>{% endif %}
                             </select>
                             <button class="btn btn-sm btn-outline-primary" type="submit">Save</button>
