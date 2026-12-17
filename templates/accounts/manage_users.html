@@ -1,1 +1,43 @@
-{% extends 'base.html' %}{% block content %}<h1 class="h2">User management</h1><div class="table-responsive"><table class="table"><thead><tr><th>User</th><th>Department</th><th>Role</th><th>Approval</th><th>Update role</th></tr></thead><tbody>{% for u in users %}<tr><td>{{ u.username }}<small class="d-block text-muted">{{ u.email }}</small></td><td>{{ u.department|default:'—' }}</td><td>{{ u.get_role_display }}</td><td>{{ u.get_approval_status_display }}</td><td>{% if not u.is_superuser and u.pk != user.pk %}<form method="post" action="{% url 'change_user_role' u.pk %}" class="d-flex gap-1">{% csrf_token %}<select name="role" class="form-select form-select-sm"><option value="student">Student</option><option value="inventory_staff">Inventory Staff</option><option value="institution_head">Institution Head</option>{% if user.role == 'admin' or user.role == 'website_admin' %}<option value="admin">Admin</option>{% endif %}</select><button class="btn btn-sm btn-outline-primary">Save</button></form>{% endif %}</td></tr>{% empty %}<tr><td colspan="5">No users found.</td></tr>{% endfor %}</tbody></table></div>{% endblock %}
+{% extends 'base.html' %}
+{% block title %}User management | ReAgent{% endblock %}
+{% block content %}
+<section class="management-hero mb-4">
+    <div><span class="hero-eyebrow">REAGENT ADMINISTRATION</span><h1>User management</h1>
+    <p>Review accounts and manage roles within the scope of your permissions.</p></div>
+    <div class="management-count"><strong>{{ users|length }}</strong><span>Accounts listed</span></div>
+</section>
+<div class="dashboard-panel">
+    <div class="panel-heading"><div><span class="panel-icon">👥</span><h4>Registered users</h4></div><a href="{% url 'dashboard' %}" class="panel-link">← Dashboard</a></div>
+    <div class="table-responsive">
+        <table class="table dashboard-table user-management-table align-middle mb-0">
+            <thead><tr><th>User</th><th>Institution</th><th>Department</th><th>Role</th><th>Approval</th><th>Update role</th></tr></thead>
+            <tbody>
+            {% for u in users %}
+                <tr>
+                    <td><strong>{{ u.username }}</strong><small class="d-block text-muted">{{ u.email|default:'No email provided' }}</small></td>
+                    <td>{{ u.institution|default:'Platform' }}</td>
+                    <td>{{ u.department|default:'—' }}</td>
+                    <td><span class="role-chip">{{ u.get_role_display }}</span></td>
+                    <td><span class="status-chip status-{{ u.approval_status }}">{{ u.get_approval_status_display }}</span></td>
+                    <td>
+                    {% if not u.is_superuser and u.pk != user.pk %}
+                        <form method="post" action="{% url 'change_user_role' u.pk %}" class="d-flex gap-2 user-role-form">{% csrf_token %}
+                            <select name="role" class="form-select form-select-sm" aria-label="New role for {{ u.username }}">
+                                <option value="student" {% if u.role == 'student' %}selected{% endif %}>Student</option>
+                                <option value="inventory_staff" {% if u.role == 'inventory_staff' %}selected{% endif %}>Inventory Staff</option>
+                                <option value="institution_head" {% if u.role == 'institution_head' %}selected{% endif %}>Institution Head</option>
+                                {% if user.role == 'admin' or user.role == 'website_admin' %}<option value="admin" {% if u.role == 'admin' %}selected{% endif %}>Admin</option>{% endif %}
+                            </select>
+                            <button class="btn btn-sm btn-outline-primary" type="submit">Save</button>
+                        </form>
+                    {% else %}<span class="text-muted small">Protected account</span>{% endif %}
+                    </td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="6"><div class="empty-state"><span>👥</span><strong>No users found</strong><small>There are no accounts in your management scope.</small></div></td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
