@@ -119,6 +119,16 @@ def add_record(request):
             or location.institution_id != dept.institution_id
         ):
             form.add_error("storage_location", "Choose a storage location in this department.")
+        elif InventoryRecord.objects.filter(
+            chemical=form.cleaned_data["chemical"],
+            department=dept,
+            storage_location=location,
+        ).exists():
+            form.add_error(
+                None,
+                "This chemical already has an inventory record at that location. "
+                "Use its Stock action to update the existing quantity.",
+            )
         else:
             try:
                 with transaction.atomic():
