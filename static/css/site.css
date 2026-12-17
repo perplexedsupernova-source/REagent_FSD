@@ -1,1 +1,710 @@
-body{background:#f6f8fb;color:#172033}.hero{background:linear-gradient(120deg,#e7f0ff,#f1f6f5);border:1px solid #dce6f2}.eyebrow{font-size:.72rem;letter-spacing:.14em;font-weight:700;color:#4771a8}.feature,.stat,.auth-card{background:#fff;border:1px solid #e5eaf0;border-radius:16px;padding:22px;height:100%}.feature p{color:#64748b;margin-bottom:0}.stat span{display:block;color:#64748b}.stat strong{font-size:2rem}.auth-card{max-width:560px;margin:20px auto;height:auto}.auth-card.wide{max-width:760px}.auth-card input,.auth-card select,.auth-card textarea{display:block;width:100%;padding:.55rem;border:1px solid #ced6e0;border-radius:8px}.auth-card label{font-weight:600}.auth-card p{margin-bottom:1rem}.chat-toggle{position:fixed;right:22px;bottom:22px;border:0;border-radius:30px;padding:12px 20px;background:#2457a7;color:white;box-shadow:0 5px 20px #0002}.chat-panel{position:fixed;right:20px;bottom:80px;width:min(360px,calc(100vw - 32px));height:430px;background:white;border:1px solid #dbe2ea;border-radius:16px;box-shadow:0 10px 35px #0002;display:flex;flex-direction:column;z-index:10}.chat-head{background:#172b4d;color:white;padding:13px 16px;border-radius:16px 16px 0 0;display:flex;justify-content:space-between}.chat-messages{padding:14px;overflow:auto;flex:1}.chat-msg{padding:9px 12px;border-radius:12px;margin:7px 0;max-width:90%;white-space:pre-wrap}.chat-msg.user{background:#e8f0ff;margin-left:auto}.chat-msg.bot{background:#f0f3f7;margin-right:auto}@media(max-width:576px){.hero{padding:2rem!important}.display-5{font-size:2.2rem}}
+
+/* =========================================
+   REAGENT - GLOBAL STYLING
+========================================= */
+
+body {
+    background: #f3f7fc;
+    color: #172b4d;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.eyebrow {
+    font-size: .72rem;
+    letter-spacing: .14em;
+    font-weight: 700;
+    color: #4771a8;
+}
+
+.hero {
+    background: linear-gradient(120deg, #e7f0ff, #f1f6f5);
+    border: 1px solid #dce6f2;
+}
+
+.feature,
+.stat,
+.auth-card {
+    background: #fff;
+    border: 1px solid #e5eaf0;
+    border-radius: 16px;
+    padding: 22px;
+    height: 100%;
+}
+
+.feature p {
+    color: #64748b;
+    margin-bottom: 0;
+}
+
+.stat span {
+    display: block;
+    color: #64748b;
+}
+
+.stat strong {
+    font-size: 2rem;
+}
+
+
+/* =========================================
+   DASHBOARD PAGE
+========================================= */
+
+.dashboard-page {
+    padding-bottom: 25px;
+}
+
+
+/* Welcome banner */
+
+.dashboard-hero {
+    position: relative;
+    min-height: 270px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    border-radius: 22px;
+    padding: 42px;
+    color: white;
+    background:
+        linear-gradient(90deg,
+            rgba(8, 37, 75, .96) 0%,
+            rgba(15, 66, 119, .85) 48%,
+            rgba(15, 66, 119, .18) 100%),
+        url("https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=1800&q=85");
+    background-size: cover;
+    background-position: center;
+    box-shadow: 0 12px 30px rgba(26, 75, 130, .16);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 680px;
+}
+
+.hero-eyebrow {
+    display: inline-block;
+    color: #a9dcff;
+    font-size: .75rem;
+    font-weight: 800;
+    letter-spacing: .17em;
+    margin-bottom: 14px;
+}
+
+.dashboard-hero h1 {
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 750;
+    margin-bottom: 8px;
+}
+
+.hero-subtitle {
+    color: #d5eaff;
+    font-size: 1rem;
+    margin-bottom: 14px;
+}
+
+.hero-description {
+    color: #e8f4ff;
+    font-size: 1rem;
+    margin-bottom: 22px;
+}
+
+.hero-button {
+    background: white;
+    color: #124c91;
+    font-weight: 700;
+    padding: 11px 20px;
+    border-radius: 10px;
+    border: none;
+    transition: .2s ease;
+}
+
+.hero-button:hover {
+    background: #dceeff;
+    color: #0b3972;
+    transform: translateY(-2px);
+}
+
+
+/* =========================================
+   STATISTICS CARDS
+========================================= */
+
+.dashboard-stat {
+    min-height: 125px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 22px;
+    border-radius: 18px;
+    background: white;
+    border: 1px solid #e0e9f5;
+    box-shadow: 0 5px 18px rgba(31, 65, 110, .045);
+    transition: .2s ease;
+}
+
+.dashboard-stat:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(31, 65, 110, .09);
+}
+
+.stat-icon {
+    width: 65px;
+    height: 65px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 18px;
+    font-size: 2rem;
+}
+
+.stat-blue {
+    background: linear-gradient(120deg, #fff, #edf5ff);
+}
+
+.stat-blue .stat-icon {
+    background: #dcecff;
+}
+
+.stat-purple {
+    background: linear-gradient(120deg, #fff, #f3efff);
+}
+
+.stat-purple .stat-icon {
+    background: #e9e0ff;
+}
+
+.dashboard-stat span {
+    display: block;
+    color: #64748b;
+    font-size: .9rem;
+    margin-bottom: 4px;
+}
+
+.dashboard-stat strong {
+    display: block;
+    font-size: 2rem;
+    color: #163d70;
+    line-height: 1.2;
+}
+
+.dashboard-stat small {
+    display: block;
+    color: #94a3b8;
+    margin-top: 5px;
+}
+
+
+/* =========================================
+   DASHBOARD PANELS
+========================================= */
+
+.dashboard-panel,
+.approval-panel,
+.welcome-side-panel {
+    background: white;
+    border: 1px solid #e1eaf5;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(31, 65, 110, .045);
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 22px;
+    border-bottom: 1px solid #e8eef6;
+}
+
+.panel-heading > div {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.panel-heading h4,
+.approval-heading h4,
+.quick-actions-heading h4 {
+    margin: 0;
+    font-size: 1.08rem;
+    font-weight: 750;
+    color: #17375f;
+}
+
+.panel-icon {
+    font-size: 1.45rem;
+}
+
+.panel-link {
+    color: #2164ad;
+    font-size: .88rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.panel-link:hover {
+    color: #0b3972;
+}
+
+
+/* =========================================
+   INVENTORY TABLE
+========================================= */
+
+.dashboard-table {
+    min-width: 520px;
+}
+
+.dashboard-table thead th {
+    background: #edf4fc;
+    color: #365779;
+    font-size: .83rem;
+    font-weight: 750;
+    padding: 14px 16px;
+    border: none;
+}
+
+.dashboard-table tbody td {
+    padding: 15px 16px;
+    border-color: #edf1f6;
+    color: #334b68;
+    font-size: .9rem;
+}
+
+.dashboard-table tbody tr:hover {
+    background: #f7faff;
+}
+
+.chemical-cell {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.chemical-icon {
+    width: 37px;
+    height: 37px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 11px;
+    background: #edf5ff;
+    font-size: 1.2rem;
+}
+
+.chemical-cell strong {
+    display: block;
+    color: #193b65;
+}
+
+.chemical-cell small {
+    display: block;
+    color: #8a9bb0;
+    font-size: .76rem;
+    margin-top: 3px;
+}
+
+.quantity-pill {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: #edf5ff;
+    color: #225b9b;
+    font-size: .83rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.empty-state {
+    padding: 38px 15px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.empty-state span {
+    font-size: 2.3rem;
+}
+
+.empty-state strong {
+    color: #365779;
+}
+
+.empty-state small {
+    color: #94a3b8;
+}
+
+
+/* =========================================
+   APPROVAL PANELS
+========================================= */
+
+.approval-panel {
+    padding: 19px;
+}
+
+.approval-heading {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 15px;
+}
+
+.approval-heading > span {
+    font-size: 1.5rem;
+}
+
+.institution-panel {
+    border-top: 4px solid #13a47a;
+}
+
+.institution-panel .approval-heading h4 {
+    color: #087b60;
+}
+
+.users-panel {
+    border-top: 4px solid #7760d5;
+}
+
+.users-panel .approval-heading h4 {
+    color: #5944ac;
+}
+
+.approval-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 0;
+    border-top: 1px solid #edf1f6;
+}
+
+.approval-info {
+    min-width: 0;
+}
+
+.approval-info strong {
+    display: block;
+    color: #294664;
+    overflow-wrap: anywhere;
+}
+
+.approval-info small {
+    display: block;
+    color: #8999aa;
+    font-size: .78rem;
+    margin-top: 4px;
+    overflow-wrap: anywhere;
+}
+
+.btn-approve {
+    background: #0d9c72;
+    color: white;
+    font-size: .8rem;
+    font-weight: 700;
+    padding: 8px 13px;
+    border-radius: 8px;
+    white-space: nowrap;
+    border: none;
+}
+
+.btn-approve:hover {
+    background: #087d5b;
+    color: white;
+}
+
+
+/* General information panel */
+
+.welcome-side-panel {
+    padding: 28px;
+    background: linear-gradient(135deg, #eaf4ff, #f5f2ff);
+    text-align: center;
+}
+
+.welcome-side-panel > span {
+    font-size: 2.7rem;
+}
+
+.welcome-side-panel h4 {
+    margin: 12px 0;
+    color: #173e70;
+    font-weight: 750;
+}
+
+.welcome-side-panel p {
+    color: #647b96;
+    font-size: .9rem;
+    line-height: 1.6;
+}
+
+.welcome-side-panel a {
+    color: #2164ad;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+
+/* =========================================
+   QUICK ACTIONS
+========================================= */
+
+.quick-actions {
+    padding: 23px;
+    background: linear-gradient(120deg, #eaf3ff, #f6f8ff);
+    border: 1px solid #d9e7fa;
+    border-radius: 18px;
+}
+
+.quick-actions-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.quick-actions-heading > span {
+    color: #347ac1;
+    font-size: 1.5rem;
+}
+
+.quick-action-link {
+    min-width: 230px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    flex: 1;
+    padding: 14px 16px;
+    background: white;
+    border: 1px solid #dce8f7;
+    border-radius: 13px;
+    color: #24496f;
+    text-decoration: none;
+    transition: .2s ease;
+}
+
+.quick-action-link:hover {
+    transform: translateY(-3px);
+    border-color: #91b9e9;
+    box-shadow: 0 7px 18px rgba(31, 65, 110, .08);
+    color: #15549a;
+}
+
+.quick-action-link > span:first-child {
+    font-size: 1.65rem;
+}
+
+.quick-action-link strong,
+.quick-action-link small {
+    display: block;
+}
+
+.quick-action-link strong {
+    font-size: .92rem;
+}
+
+.quick-action-link small {
+    color: #8a9bb0;
+    font-size: .76rem;
+    margin-top: 3px;
+}
+
+.action-arrow {
+    margin-left: auto;
+    font-size: 1.3rem;
+    color: #4385ca;
+}
+
+
+/* =========================================
+   AUTHENTICATION PAGES
+========================================= */
+
+.auth-card {
+    max-width: 560px;
+    margin: 20px auto;
+    height: auto;
+}
+
+.auth-card.wide {
+    max-width: 760px;
+}
+
+.auth-card input,
+.auth-card select,
+.auth-card textarea {
+    display: block;
+    width: 100%;
+    padding: .55rem;
+    border: 1px solid #ced6e0;
+    border-radius: 8px;
+}
+
+.auth-card label {
+    font-weight: 600;
+}
+
+.auth-card p {
+    margin-bottom: 1rem;
+}
+
+
+/* =========================================
+   CHATBOT - EXISTING FUNCTIONALITY PRESERVED
+========================================= */
+
+.chat-toggle {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 20;
+    border: 0;
+    border-radius: 30px;
+    padding: 12px 20px;
+    background: #2457a7;
+    color: white;
+    box-shadow: 0 5px 20px #0002;
+    font-weight: 600;
+    transition: .2s ease;
+}
+
+.chat-toggle:hover {
+    background: #173e7d;
+    transform: translateY(-2px);
+}
+
+.chat-panel {
+    position: fixed;
+    right: 20px;
+    bottom: 80px;
+    width: min(360px, calc(100vw - 32px));
+    height: 430px;
+    background: white;
+    border: 1px solid #dbe2ea;
+    border-radius: 16px;
+    box-shadow: 0 10px 35px #0002;
+    display: flex;
+    flex-direction: column;
+    z-index: 21;
+}
+
+.chat-head {
+    background: #172b4d;
+    color: white;
+    padding: 13px 16px;
+    border-radius: 16px 16px 0 0;
+    display: flex;
+    justify-content: space-between;
+}
+
+.chat-messages {
+    padding: 14px;
+    overflow: auto;
+    flex: 1;
+}
+
+.chat-msg {
+    padding: 9px 12px;
+    border-radius: 12px;
+    margin: 7px 0;
+    max-width: 90%;
+    white-space: pre-wrap;
+}
+
+.chat-msg.user {
+    background: #e8f0ff;
+    margin-left: auto;
+}
+
+.chat-msg.bot {
+    background: #f0f3f7;
+    margin-right: auto;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+    .dashboard-hero {
+        min-height: 260px;
+        padding: 28px;
+        background-position: 65% center;
+    }
+
+    .dashboard-hero h1 {
+        font-size: 2rem;
+    }
+
+    .dashboard-stat {
+        padding: 17px;
+    }
+
+    .stat-icon {
+        width: 52px;
+        height: 52px;
+        font-size: 1.6rem;
+    }
+
+    .dashboard-stat strong {
+        font-size: 1.7rem;
+    }
+
+    .approval-item {
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 576px) {
+    .dashboard-hero {
+        padding: 23px;
+        min-height: 300px;
+        background-position: 68% center;
+    }
+
+    .dashboard-hero h1 {
+        font-size: 1.8rem;
+    }
+
+    .hero-description {
+        font-size: .9rem;
+    }
+
+    .panel-heading {
+        padding: 16px;
+    }
+
+    .approval-panel {
+        padding: 16px;
+    }
+
+    .quick-actions {
+        padding: 17px;
+    }
+
+    .quick-action-link {
+        min-width: 100%;
+    }
+
+    .chat-toggle {
+        right: 14px;
+        bottom: 14px;
+    }
+
+    .chat-panel {
+        right: 12px;
+        bottom: 72px;
+    }
+
+    .display-5 {
+        font-size: 2.2rem;
+    }
+}
