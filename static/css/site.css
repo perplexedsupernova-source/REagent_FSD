@@ -793,3 +793,29 @@ body { min-height: 100vh; }
 .home-bottom .home-primary:hover{background:#103c67;color:#fff}
 @media(max-width:900px){.home-science-art{right:-9%;opacity:.35;width:44vw}.home-hero-content{max-width:620px}}
 @media(max-width:640px){.home-hero{min-height:470px;padding:27px;border-radius:20px}.home-science-art{width:250px;right:-75px;top:73%;opacity:.22}.home-proof-row{gap:9px 15px;margin-top:26px}.home-feature-grid{grid-template-columns:1fr}.home-feature{padding:22px}.home-bottom{align-items:flex-start;flex-direction:column;padding:23px}}
+
+
+/* Role-aware dashboard refinements */
+.dashboard-role-note{display:flex;align-items:flex-start;gap:14px;padding:17px 20px;border:1px solid #dce8f5;border-radius:15px;background:linear-gradient(110deg,#f5f9ff,#fff)}
+.role-note-icon{display:grid;place-items:center;flex:0 0 36px;height:36px;border-radius:11px;background:#e2efff;color:#2868a6;font-size:1.15rem}
+.dashboard-role-note strong{display:block;color:#193b60;font-weight:800;margin-bottom:3px}
+.dashboard-role-note p{color:#6d8198;font-size:.88rem;line-height:1.55}
+.stat-amber{background:linear-gradient(120deg,#fff,#fff8e9)}
+.stat-amber .stat-icon{background:#fff0c9}
+.management-hero{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:30px 34px;border-radius:20px;color:#fff;background:linear-gradient(115deg,#102b4e,#1a5a83);box-shadow:0 12px 30px rgba(26,75,130,.13)}
+.management-hero h1{font-size:clamp(1.8rem,4vw,2.45rem);font-weight:800;margin:8px 0}
+.management-hero p{color:#d5eaff;margin:0}
+.management-count{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:100px;padding:13px 18px;border:1px solid #ffffff45;border-radius:15px;background:#ffffff12}
+.management-count strong{font-size:2rem;line-height:1.1}
+.management-count span{font-size:.75rem;color:#d5eaff}
+.user-management-table{min-width:850px}
+.user-management-table td{vertical-align:middle}
+.user-role-form{min-width:190px}
+.user-role-form select{max-width:175px}
+.role-chip,.status-chip{display:inline-block;padding:5px 9px;border-radius:8px;font-size:.77rem;font-weight:750;white-space:nowrap}
+.role-chip{color:#285c91;background:#eaf3ff}
+.status-chip{color:#64748b;background:#f1f5f9}
+.status-approved{color:#087b60;background:#e5f7ef}
+.status-pending{color:#95600a;background:#fff4d8}
+.status-rejected{color:#a33d49;background:#ffebed}
+@media(max-width:576px){.management-hero{align-items:flex-start;padding:23px;flex-direction:column}.management-count{align-items:flex-start;min-width:0}.dashboard-role-note{padding:14px}}
