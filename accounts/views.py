@@ -226,6 +226,11 @@ def approve_user(request, pk):
         ):
             return HttpResponseForbidden()
 
+    # Every ordinary account must belong to a valid institution.
+    if not target.institution_id:
+        messages.error(request, "This account is not linked to an institution.")
+        return redirect("dashboard")
+
     # Institution must already be approved.
     if target.institution.status != Institution.Status.APPROVED:
         messages.error(
