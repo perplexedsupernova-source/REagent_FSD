@@ -356,25 +356,27 @@ def change_user_role(request, pk):
     if target.is_superuser or target.role == User.Role.WEBSITE_ADMIN:
         return HttpResponseForbidden()
 
+    # Prevent privilege changes through self-editing.
+    if target.pk == u.pk:
+        messages.error(request, "You cannot change your own role.")
+        return redirect("manage_users")
+
     if u.role == User.Role.HEAD:
-        allowed = [
-            User.Role.STUDENT,
-            User.Role.STAFF,
-            User.Role.HEAD
-        ]
+        allowed = [User.Role.STUDENT, User.Role.STAFF]
+    elif u.role == User.Role.ADMIN:
+        allowed = [User.Role.STUDENT, User.Role.STAFF, User.Role.HEAD]
     else:
         allowed = [
-            User.Role.STUDENT,
-            User.Role.STAFF,
-            User.Role.HEAD,
-            User.Role.ADMIN
+            User.Role.STUDENT, User.Role.STAFF,
+            User.Role.HEAD, User.Role.ADMIN
         ]
 
     role = request.POST.get("role")
-
     if role in allowed:
         target.role = role
-        target.save()
+        target.save(update_fields=["role"])
         messages.success(request, "User role updated.")
+    else:
+        messages.error(request, "That role change is not permitted.")
 
     return redirect("manage_users")
